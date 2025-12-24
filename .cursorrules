@@ -1,0 +1,42 @@
+# 项目规范
+
+## 包管理器
+
+- 本项目使用 **pnpm** 作为包管理器
+- 安装依赖使用 `pnpm install` 或 `pnpm add <package>`
+- 添加开发依赖使用 `pnpm add -D <package>`
+- 运行脚本使用 `pnpm run <script>` 或 `pnpm <script>`
+- 不要使用 npm 或 yarn
+
+## 代码风格
+
+- 使用 TypeScript 进行开发
+- 使用 ES Module (`"type": "module"`)
+- 遵循严格的 TypeScript 类型检查 (`strict: true`)
+
+## 开发流程
+
+- 在创建或修改 TypeScript 代码后，必须运行 `pnpm typecheck` 进行静态类型检查。
+
+## 测试
+
+- 使用 `vitest` 进行单元测试
+- 运行测试使用 `pnpm test`
+- 外部 API 请求需要 Mock
+
+## 构建
+
+- 运行 `pnpm build` 编译 TypeScript 到 `build/` 目录
+- 编译后可使用 `node build/index.js` 运行
+
+## 错误处理
+
+- 使用 `zod` 进行输入参数验证
+- 网络请求应包含错误捕获和适当的重试逻辑
+- 错误信息应包含足够的上下文便于调试
+
+## MCP 开发
+
+- 使用 `@modelcontextprotocol/sdk` 进行 MCP 服务器开发
+- 使用 `pnpm inspector` 进行交互式调试
+
